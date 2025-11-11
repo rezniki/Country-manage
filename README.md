@@ -1,59 +1,110 @@
-# AngularCountries
+# Управление Странами (Country Management)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.8.
+Одностраничное Angular-приложение для выполнения CRUD-операций над сущностью «Страна».
 
-## Development server
-
-To start a local development server, run:
-
+## 📁 Структура проекта
 ```bash
-ng serve
+rezniki-country-manage/
+├── README.md
+├── angular.json
+├── db.json
+├── package.json
+├── tsconfig.app.json
+├── tsconfig.json
+├── tsconfig.spec.json
+├── .editorconfig
+└── src/
+├── index.html
+├── main.ts
+├── styles.scss
+└── app/
+├── app.config.ts
+├── app.html
+├── app.routes.ts
+├── app.scss
+├── app.spec.ts
+├── app.ts
+├── countries/
+│ ├── countries-list/
+│ └── country-form/
+├── models/
+│ └── country.model.ts
+└── services/
+└── country.service.ts
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## 🚀 Установка и запуск
 
-## Code scaffolding
+### Предварительные требования
+- Node.js ≥ 18.x
+- npm ≥ 9.x
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
+### 1. Установка зависимостей
 ```bash
-ng generate component component-name
+npm install
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
+### 2. Запуск json-server (для эмуляции REST API)
 ```bash
-ng generate --help
+npx json-server --watch db.json --port 3000
+Сервер будет доступен по адресу: http://localhost:3000/countries
 ```
 
-## Building
-
-To build the project run:
-
+### 3. Запуск Angular-приложения
 ```bash
-ng build
+npm start
+Приложение откроется автоматически по адресу: http://localhost:4200
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+✅ Реализованные требования
+--------------------------------------------------------------------------------------------------------------------------------------------
+|        Категория            	          Статус	                              Подробности                                                |
+|  **Angular-приложение**	                  ✅	               Создан проект на Angular с standalone-компонентами                          |
+|       **Роутинг**	                        ✅  	                    Настроен через `app.routes.ts`                                       |
+|  **Компонент списка стран**	              ✅	               `countries-list.component` — отображает все страны                          |
+| **Форма создания/редактирования**	        ✅	      `country-form.component` — единая форма для создания и редактирования                |
+|  **Сервис для REST API**	                ✅	          `CountryService` инкапсулирует HTTP-запросы к `json-server`                      |
+|    **Создание страны**	                  ✅	                      Форма с полем "Название", обязательное                               |
+|    **Просмотр списка**	                  ✅	                    Отображение всех стран из `db.json`                                    |
+|    **Редактирование**	                    ✅	                  Переход по маршруту `/countries/:id/edit`                                |
+|  **Удаление с подтверждением**	          ✅	                    Используется `confirm()` перед удалением                               |
+|      **Валидация**	                      ✅	                Обязательное поле + ограничение ≤ 255 символов                             |
+|        **UI/UX**	                        ✅	      Использованы компоненты Angular Material (`MatCard`, `MatButton`, `MatInput` и др.)  |
+|  **REST API через json-server**	          ✅	          Все CRUD-эндпоинты работают: `GET`, `POST`, `PUT`, `DELETE`                      |
+|    **Хранение данных**	                  ✅	                          Данные сохраняются в `db.json`                                   |
+--------------------------------------------------------------------------------------------------------------------------------------------
 
-## Running unit tests
+## 📊 Критерии оценки
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+1. Полнота выполнения задания
+- Все функциональные и технические требования реализованы.
+- Поддержка полного цикла CRUD без ошибок.
+- Корректная работа с несогласованными типами id (все id приведены к строковому типу для совместимости с json-server).
 
-```bash
-ng test
-```
+2. Чистота и структурированность кода
+- Проект организован по feature-based структуре (countries/, services/, models/).
+- Использованы Angular best practices: standalone components, инъекция зависимостей, реактивные формы.
+- Отсутствие дублирования логики.
+- Читаемые имена переменных и методов.
+- Код соответствует стилю Angular (ESLint + .editorconfig).
 
-## Running end-to-end tests
+3. Соответствие требованиям
+- Использован Angular (не React/Vue).
+- Роутинг настроен корректно.
+- Валидация реализована на уровне формы.
+- UI построен с помощью Angular Material.
+- REST API эмулирован через json-server, данные хранятся в db.json.
 
-For end-to-end (e2e) testing, run:
+4. Корректная работа CRUD-операций
+- ✅ Create: новая страна добавляется с уникальным строковым id.
+- ✅ Read: список отображается сразу после загрузки и обновляется после изменений.
+- ✅ Update: редактирование работает для всех стран (включая изначально существовавшие).
+- ✅ Delete: удаление требует подтверждения и обновляет список.
 
-```bash
-ng e2e
-```
+## 💡 Примечания
+- Все id в приложении и в db.json используют строковый тип для обеспечения стабильной работы с json-server (начиная с версии 1.0.0-beta).
+- Приложение не требует внешних зависимостей, кроме указанных в package.json.
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+### Скриншоты
+<img width="1889" height="934" alt="country-1" src="https://github.com/user-attachments/assets/9509e2cc-9690-4f05-878b-224c35fad78b" />
+<img width="1893" height="923" alt="country-2" src="https://github.com/user-attachments/assets/f73174f5-bad3-4c00-970c-3c7c5728ca8c" />
