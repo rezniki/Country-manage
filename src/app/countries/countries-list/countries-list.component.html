@@ -1,0 +1,20 @@
+<div class="countries-page container" style="padding: 24px;">
+  <div class="header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:50px;">
+    <h2 style="margin:0;">Список стран</h2>
+    <button mat-raised-button color="primary" (click)="add()">+ Добавить страну</button>
+  </div>
+
+  <div class="cards-grid" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap:16px;">
+    <mat-card *ngFor="let c of countries">
+      <mat-card-content>
+        <h3 style="margin:0 0 12px 0;">{{ c.name }}</h3>
+        <div style="display:flex; gap:12px;">
+          <button mat-stroked-button color="primary" (click)="edit(c.id)">Редактировать</button>
+          <button mat-raised-button color="warn" (click)="delete(c.id)">Удалить</button>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
+
+
