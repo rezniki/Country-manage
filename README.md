@@ -47,14 +47,14 @@ npm install
 ### 2. Запуск json-server (для эмуляции REST API)
 ```bash
 npx json-server --watch db.json --port 3000
-Сервер будет доступен по адресу: http://localhost:3000/countries
 ```
+Сервер будет доступен по адресу: http://localhost:3000/countries
 
 ### 3. Запуск Angular-приложения
 ```bash
 npm start
-Приложение откроется автоматически по адресу: http://localhost:4200
 ```
+Приложение откроется автоматически по адресу: http://localhost:4200
 
 ## ✅ Реализованные требования
                                                
